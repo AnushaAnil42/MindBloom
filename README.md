@@ -1,6 +1,6 @@
 # mind_bloom
 
-A new Flutter project.
+An affirmation app built using Flutter and Dart, featuring daily positive affirmations, customizable themes, and a clean, user-friendly interface and responsive UI
 
 ## Getting Started
 
