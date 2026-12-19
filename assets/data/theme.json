@@ -1,0 +1,41 @@
+{
+  "themes": [
+    {
+      "id": "MT01",
+      "name": "Calm Nature",
+      "imgurl": "assets/images/calmNature.jpg",
+      "isdefault": true
+    },
+    {
+      "id": "MT02",
+      "name": "Warm Night",
+      "imgurl": "assets/images/warmNight.jpg",
+      "isdefault": false
+
+    },
+    {
+      "id": "MT03",
+      "name": "Morning Bliss",
+      "imgurl": "assets/images/morningSunlight.jpg",
+      "isdefault": false
+    },
+    {
+      "id": "MT04",
+      "name": "Warm Sunlight",
+      "imgurl": "assets/images/warmSunlight.jpg",
+      "isdefault": false
+    },
+    {
+      "id": "MT05",
+      "name": "Rainy Mood",
+      "imgurl": "assets/images/rainymood.jpg",
+      "isdefault": false
+    },
+    {
+      "id": "MT06",
+      "name": "Soft Blossom",
+      "imgurl": "assets/images/softBlossom.jpg",
+      "isdefault": false
+    }
+  ]
+}
