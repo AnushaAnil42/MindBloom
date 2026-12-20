@@ -5,7 +5,6 @@ import 'package:mind_bloom/core/constants/constants.dart';
 import 'package:mind_bloom/core/constants/imageurls.dart';
 import 'package:mind_bloom/core/utility/sizeconfig.dart';
 import 'package:mind_bloom/feature/affirmations/presentation/affirmation_provider.dart';
-import 'package:mind_bloom/feature/favorites/presentation/favorite.dart';
 import 'package:mind_bloom/feature/themes/presentation/themeprovider.dart';
 import 'package:mind_bloom/feature/themes/presentation/themes.dart';
 import 'package:mind_bloom/screens/homscreendomain.dart';
@@ -23,6 +22,7 @@ class _HomesscreenState extends State<Homesscreen> {
 
   final GlobalKey shareKey = GlobalKey();
   bool isSharingMode = false;
+  bool isQuoteSaved = false;
 
   @override
   void initState() {
@@ -148,16 +148,25 @@ class _HomesscreenState extends State<Homesscreen> {
               border: Border.all(
                 color: Colors.white.withValues(alpha:  0.3))),
               child: isImage 
-                   ? Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: imgUrl == null || imgUrl.isEmpty 
-                             ? Icon(icon , color: Colors.white, size: iconSize,)
-                             : Image.asset(imgUrl))
+                   ? _buildFavouriteIcon(imgUrl!)
                    : Icon(icon , color: Colors.white, size: iconSize,)
           ),
         ),
       ),
     );
+  }
+
+  Widget _buildFavouriteIcon( String imgUrl){
+    return AnimatedScale(
+    scale: isQuoteSaved ? 0.90 : 0.60,
+    duration: const Duration(milliseconds: 100),
+    curve: Curves.easeOut,
+      child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child:  isQuoteSaved 
+                      ? Image.asset(imgUrl)
+                      :  Icon(Icons.favorite , color: Colors.white, size: 34,)),
+      );
   }
 
   shareQuote() async {
@@ -188,10 +197,15 @@ class _HomesscreenState extends State<Homesscreen> {
   }
 
   navigateToFav() {
-    return Navigator.push(context,
-       MaterialPageRoute(
-         builder: (context) => SavedList())
-    );
+     
+     setState(() {
+       isQuoteSaved = !isQuoteSaved;
+     });
+
+    // return Navigator.push(context,
+    //    MaterialPageRoute(
+    //      builder: (context) => SavedList())
+    // );
   }
 
 }

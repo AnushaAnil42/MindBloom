@@ -9,7 +9,7 @@ class SavedList extends StatefulWidget {
 
 class _SavedListState extends State<SavedList> {
 
-  final List<String> bgImgUrl = ["assets/images/f3.png","assets/images/f6.jpeg","assets/images/f4.png"];
+  final List<String> bgImgUrl = ["assets/images/h2.png","assets/images/h2.png","assets/images/h2.png"];
 
   @override
   Widget build(BuildContext context) {

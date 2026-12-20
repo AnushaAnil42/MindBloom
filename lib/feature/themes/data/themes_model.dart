@@ -15,18 +15,3 @@ class ThemeModel {
   }
 
 }
-
-  class Employees{
-
-    String eId;
-    String ename;
-
-
-    Employees({ required this.eId, required this.ename});
-
-    factory Employees.fromJson( Map<String, dynamic> json ) {
-      return Employees(
-        eId: json['eid'],
-        ename: json['ename']);
-    }
-  }
