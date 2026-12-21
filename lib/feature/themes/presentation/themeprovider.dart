@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:mind_bloom/core/constants/constants.dart';
-import 'package:mind_bloom/core/utility/sharedpreferance.dart';
+import 'package:mind_bloom/feature/themes/data/theme_repo.dart';
 import 'package:mind_bloom/feature/themes/data/themes_model.dart';
 import 'package:mind_bloom/feature/themes/data/themes_service.dart';
 
-//TODO convert to inint app data that loads currnt theme id, then current quote
 class Themeprovider extends ChangeNotifier {
 
   final ThemesService _themesService = ThemesService();
+  final ThemeRepo _themeRepo = ThemeRepo();
 
   String? _themeId;
   String? get curreThemeId => _themeId;
@@ -23,38 +22,41 @@ class Themeprovider extends ChangeNotifier {
   }
  
 
-   ThemeModel? get currentTheme {
+  ThemeModel? get currentTheme {
 
-   if(themeslist == null) {
-    return null;
-   }
+      if(themeslist == null) {
+        return null;
+      }
 
-   return themeslist!.firstWhere(
-      (t) => t.id == curreThemeId,
-      orElse: () =>  themeslist!.first,
-    );
+     return themeslist!.firstWhere(
+        (t) => t.id == curreThemeId,
+        orElse: () =>  themeslist!.first,
+      );
   }
   
+
   // get currentThemeid, list of available themes
   Future<void> initThemeData() async {
 
-    _themeId = await AppSharedPreference.getCurrentTheme() ?? Constants.defaultThemeId;
-    _themes = await _themesService.loadThemesList();
+      _themeId = await _themeRepo.getThemeId();
+      _themes = await _themesService.loadThemesList();
 
-    rearrangThemeList(); //reset themelist based on selection
-  
-    isloading = false;
-    notifyListeners();
+      rearrangThemeList(); //reset themelist based on selection
+    
+      isloading = false;
+      notifyListeners();
 
   }
+  
   
   //set current selected theme
   Future<void> setTheme( String? id) async {
 
-    _themeId = id ?? _themeId!;
-    await AppSharedPreference.setSelectedTheme(_themeId);
-    notifyListeners();
+      _themeId = id ?? _themeId!;
+      await _themeRepo.setThemeId(_themeId);
+      notifyListeners();
   }
+
 
   rearrangThemeList(){
   

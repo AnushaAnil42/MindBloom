@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:mind_bloom/core/constants/constants.dart';
 import 'package:mind_bloom/core/constants/imageurls.dart';
 import 'package:mind_bloom/core/utility/sizeconfig.dart';
+import 'package:mind_bloom/feature/affirmations/domain/share_quote.dart';
 import 'package:mind_bloom/feature/affirmations/presentation/affirmation_provider.dart';
+import 'package:mind_bloom/feature/affirmations/presentation/affirmation_widgets.dart';
 import 'package:mind_bloom/feature/themes/presentation/themeprovider.dart';
 import 'package:mind_bloom/feature/themes/presentation/themes.dart';
-import 'package:mind_bloom/screens/homscreendomain.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -105,31 +106,12 @@ class _HomesscreenState extends State<Homesscreen> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight),
         ),
-        child: _buildQuote(text)
+        child: buildQuote(text)
       ),
     ),
   );
   }
 
-  Widget _buildQuote(String? quote) {
-    return Wrap(
-           runAlignment: WrapAlignment.center,
-           alignment: WrapAlignment.center,
-           verticalDirection: VerticalDirection.up,
-          children: [
-           Icon(Icons.format_quote, color: Colors.white,),
-            Padding(
-              padding:  EdgeInsets.only( left: 12.0, right: 12),
-              child: Text(quote ?? Constants.defaultQuote,
-                 textAlign: TextAlign.center, 
-               style: TextStyle(fontSize: 22, 
-              color: Colors.white,   fontFamily: 'Poppins', fontWeight: FontWeight.w700,),),
-            ),
-           Icon(Icons.format_quote, color: Colors.white,),
-          ],
-    );
-  }
-  
   // build action buttons
   Widget _buildActionButtons(
     { IconData? icon, double iconSize = 34, bool isImage = false, String? imgUrl, VoidCallback? action } ) {

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mind_bloom/core/utility/approuter.dart';
 import 'package:mind_bloom/feature/affirmations/presentation/affirmation_provider.dart';
 import 'package:mind_bloom/feature/themes/presentation/themeprovider.dart';
-import 'package:mind_bloom/screens/homesscreen.dart';
+import 'package:mind_bloom/feature/affirmations/presentation/homesscreen.dart';
 import 'package:provider/provider.dart';
 
 void main() {
