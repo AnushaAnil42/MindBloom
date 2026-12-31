@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mind_bloom/core/constants/constants.dart';
 import 'package:mind_bloom/feature/favorites/presentation/favorite.dart';
-import 'package:mind_bloom/screens/homesscreen.dart';
+import 'package:mind_bloom/feature/affirmations/presentation/homesscreen.dart';
 
 class Approuter {
  

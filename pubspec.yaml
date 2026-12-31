@@ -70,12 +70,6 @@ flutter:
     - assets/fonts/
 
   fonts:
-     - family: Raleway
-       fonts:
-         - asset: assets/fonts/Raleway-Black.ttf
-         - asset: assets/fonts/Raleway-Bold.ttf
-         - asset: assets/fonts/Raleway-ExtraBold.ttf
-         - asset: assets/fonts/Raleway-ExtraLight.ttf
      - family: Poppins
        fonts:
          - asset: assets/fonts/Poppins-Black.ttf

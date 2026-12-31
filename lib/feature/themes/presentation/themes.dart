@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:mind_bloom/core/constants/constants.dart';
 import 'package:mind_bloom/core/utility/sizeconfig.dart';
 import 'package:mind_bloom/feature/themes/data/themes_model.dart';
+import 'package:mind_bloom/feature/themes/presentation/theme_widgets.dart';
 import 'package:mind_bloom/feature/themes/presentation/themeprovider.dart';
 import 'package:provider/provider.dart';
 
 //TODO : handle when themes are null, apply for header text too.
-//TODO : change alert dialog
+//TODO: add a global loader widget and use it.
 
 class Themes extends StatefulWidget {
   const Themes({super.key});
@@ -21,7 +22,7 @@ class _ThemesState extends State<Themes> {
   int? selectedindex;
   String? currentThemeid;
   final bool dialoagResult = false;
- bool showThemePrompt = false;
+  bool showThemePrompt = false;
 
   @override
   void initState() {
@@ -43,7 +44,7 @@ class _ThemesState extends State<Themes> {
 
     return Scaffold(
        backgroundColor: Color(0xFFF5F5F5),
-        appBar: AppBar(
+       appBar: AppBar(
        backgroundColor: Color(0xFFF5F5F5),
           elevation: 0,
           scrolledUnderElevation: 0,
@@ -53,14 +54,11 @@ class _ThemesState extends State<Themes> {
         body: Stack(
           clipBehavior: Clip.hardEdge,
           children: [
-            _buildBody(),
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 20,
-              child:  _buildThemePrompt(),
-    ),
-          ]) ,
+             _buildBody(),
+             Positioned( left: 16, right: 16, bottom: 20,
+             child:  _buildThemePrompt(),
+             ),
+       ]) ,
      );
    }
 
@@ -76,8 +74,8 @@ class _ThemesState extends State<Themes> {
           },
           child: SizedBox(
             child: Card(
-              margin: EdgeInsets.only(left: 15, top: 15, bottom: 4),
-              child: Icon(Icons.chevron_left, size: 28,)),
+            margin: EdgeInsets.only(left: 15, top: 15, bottom: 4),
+            child: Icon(Icons.chevron_left, size: 28,)),
            ),
       );
    }
@@ -91,8 +89,8 @@ class _ThemesState extends State<Themes> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHeaderText( FontWeight.w600 , 20, 'Choose Your theme'),
-                _buildHeaderText( FontWeight.normal, 14, 'set the mood for your affirmations'),
+                buildHeaderText( FontWeight.w600 , 20, 'Choose Your theme'),
+                buildHeaderText( FontWeight.normal, 14, 'set the mood for your affirmations'),
                  SizedBox(height: 30,),
                 _buildThemesList(),
               ],
@@ -100,14 +98,6 @@ class _ThemesState extends State<Themes> {
       ));
    }
 
-   // build title and subtitle
-   Widget _buildHeaderText(FontWeight weight, double fontSize, String text){
-    return Text(
-      text,
-      textAlign: TextAlign.left,
-      style: TextStyle( fontFamily: 'Poppins', fontSize: fontSize, fontWeight: weight),
-    );
-   }
 
   //build theme list
   Widget _buildThemesList(){
@@ -156,73 +146,8 @@ class _ThemesState extends State<Themes> {
                 blurRadius: 10,
                 offset: const Offset(0, 5)),
           ]),
-       child: _buildImageCard( imgurl, themeName, themeid));
+       child: buildImageCard( imgurl, themeName, themeid, currentThemeid));
     }
-
-  //build image card
-  Widget _buildImageCard( String imgurl, String themeName, String themeid ) {
-   return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Stack(
-        children: [
-           _buildImg(imgurl),
-           _buildCardStyle(),
-           currentThemeid ==  themeid ? _buildSelectedIcon() : Container(),
-           _buildText(themeName)
-            ]),
-        );
-  }
-
-  // build check mark for current theme
-  Widget _buildSelectedIcon(){
-   return Align(
-    alignment: Alignment.topRight,
-     child: Padding(
-       padding: const EdgeInsets.only(right: 8, top: 10),
-       child: Icon(Icons.check_circle, color: Colors.white,),
-     ),
-   );
-  }
-
-  // build Gradient Overlay for card
-  Widget _buildCardStyle() {
-    return Positioned.fill(
-        child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.bottomCenter,
-            end: Alignment.topCenter,
-            colors: [
-              Colors.black.withOpacity(0.65),
-              Colors.transparent,
-            ],
-          ))));
-  }
-
-  //build Image
-  Widget _buildImg( String img) {
-    return Positioned.fill(
-        child: Image.asset(
-            img,fit: BoxFit.cover,
-        ));
-  }
-
-  // build text
-  Widget _buildText( String themeName) {
-    return Positioned(
-      left: 14, right: 14, bottom: 14,
-        child: Text(
-          themeName,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.5,
-      )));
-   }
 
   // build loader
   Widget _buildLoader() {
@@ -238,8 +163,7 @@ class _ThemesState extends State<Themes> {
           valueColor: AlwaysStoppedAnimation<Color>( Colors.pink.shade200)),
       ),
       SizedBox(height: 12),
-      Text(
-        "Loading positivity...",
+      Text( "Loading positivity...",
         style: TextStyle(
           fontSize: 30,
           color: Colors.black,
@@ -252,9 +176,7 @@ class _ThemesState extends State<Themes> {
 
 Widget _buildThemePrompt() {
   return AnimatedSlide(
-    offset: showThemePrompt
-        ? Offset.zero
-        : const Offset(0, 1),
+    offset: showThemePrompt ? Offset.zero : const Offset(0, 1),
     duration: const Duration(milliseconds: 300),
     curve: Curves.easeOut,
     child: Container(
@@ -292,12 +214,8 @@ Widget _buildThemePrompt() {
           ),
           ElevatedButton(
             onPressed: () {
-              context.read<Themeprovider>().setTheme(
-                themes![selectedindex!].id,
-              );
-
+              context.read<Themeprovider>().setTheme(themes![selectedindex!].id);
               context.read<Themeprovider>().rearrangThemeList();
-
               Navigator.of(context).pushNamed(Constants.home);
             },
             child: const Text('Set'),
@@ -308,14 +226,12 @@ Widget _buildThemePrompt() {
   );
 }
    
-   Future _buildConfirmationDialog() {
+  Future _buildConfirmationDialog() {
     return showDialog(
     context: context,
     builder: (context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder( borderRadius: BorderRadius.circular(20)),
       content: Text("Do you want to apply this theme?"),
       actions: [
         TextButton(
@@ -330,10 +246,9 @@ Widget _buildThemePrompt() {
           },
           child: Text("Yes"),
         ),
-      ],
-    );
-  },
-);
+       ],
+     );
+    });
    }
 
   // cheecks whether selected theme from this list is same as current app theme
